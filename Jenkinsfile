@@ -34,16 +34,18 @@ pipeline {
             }
         }
 
-        stage('Build Complete') {
+        stage('Package Application') {
             steps {
-                echo 'Application build completed successfully!'
+                bat 'if not exist dist mkdir dist'
+                bat 'powershell -Command "Compress-Archive -Path app.py, requirements.txt, templates, static -DestinationPath dist/password-strength-checker.zip -Force"'
+                echo 'Application packaged successfully!'
             }
         }
     }
 
     post {
         success {
-            echo 'SUCCESS: All tests passed!'
+            echo 'SUCCESS: All tests passed and application packaged!'
         }
         failure {
             echo 'FAILURE: Check console output.'
