@@ -1,0 +1,188 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #090d18;
+    color: #f4f5fa;
+    font-family: "Segoe UI", Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+}
+
+.container {
+    width: 100%;
+    max-width: 510px;
+}
+
+.logo {
+    text-align: center;
+    color: #a78bfa;
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #121a2b;
+    border: 1px solid #27334a;
+    border-radius: 22px;
+    padding: 38px;
+    box-shadow: 0 25px 70px #0008;
+}
+
+.icon {
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.eyebrow {
+    color: #a78bfa;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+h1 span {
+    color: #a78bfa;
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+label {
+    font-size: 11px;
+    color: #aab5c8;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.password-box {
+    display: flex;
+    margin-top: 10px;
+    background: #0b1220;
+    border: 1px solid #34435d;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.password-box:focus-within {
+    border-color: #a78bfa;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 16px;
+    color: white;
+    font-size: 14px;
+}
+
+button {
+    background: transparent;
+    border: none;
+    color: #a78bfa;
+    padding: 0 16px;
+    cursor: pointer;
+}
+
+.strength-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+#strength {
+    color: #a78bfa;
+}
+
+.strength-track {
+    height: 7px;
+    background: #283247;
+    border-radius: 10px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+#strengthBar {
+    width: 0;
+    height: 100%;
+    background: #a78bfa;
+    transition: width .3s, background .3s;
+}
+
+h3 {
+    font-size: 14px;
+    margin: 28px 0 16px;
+}
+
+.requirements {
+    display: grid;
+    gap: 12px;
+}
+
+.requirements p {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.requirements p.valid {
+    color: #4ade80;
+}
+
+.suggestions {
+    background: #0b1220;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 22px;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.privacy {
+    text-align: center;
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 23px;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+    .card {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+}

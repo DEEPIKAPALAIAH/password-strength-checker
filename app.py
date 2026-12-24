@@ -1,4 +1,8 @@
-from getpass import getpass
+
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
 
 def check_password(password):
     score = 0
@@ -39,17 +43,10 @@ def check_password(password):
     return strength, suggestions
 
 
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+
 if __name__ == "__main__":
-    print("\n=== SMART PASSWORD STRENGTH CHECKER ===")
-    password = getpass("Enter password (input hidden): ")
-
-    strength, suggestions = check_password(password)
-
-    print("\nPassword Strength:", strength)
-
-    if suggestions:
-        print("\nSuggestions:")
-        for suggestion in suggestions:
-            print("-", suggestion)
-    else:
-        print("Excellent! All strength checks passed.")
+    app.run(debug=True)

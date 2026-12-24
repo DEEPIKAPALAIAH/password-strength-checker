@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureCheck | Password Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <div class="logo">✦ SECURECHECK</div>
+
+        <section class="card">
+            <div class="icon">🔐</div>
+            <p class="eyebrow">PERSONAL SECURITY TOOL</p>
+            <h1>Password Strength<br><span>Analyzer</span></h1>
+            <p class="subtitle">Create stronger passwords. Protect your digital world.</p>
+
+            <label for="password">ENTER YOUR PASSWORD</label>
+            <div class="password-box">
+                <input type="password" id="password" placeholder="Type your password..." autocomplete="new-password">
+                <button type="button" id="togglePassword">Show</button>
+            </div>
+
+            <div class="strength-info">
+                <span>Strength level</span>
+                <strong id="strength">Not checked</strong>
+            </div>
+            <div class="strength-track">
+                <div id="strengthBar"></div>
+            </div>
+
+            <h3>Security requirements</h3>
+            <div class="requirements">
+                <p id="length">○ At least 8 characters</p>
+                <p id="uppercase">○ Uppercase letter (A–Z)</p>
+                <p id="lowercase">○ Lowercase letter (a–z)</p>
+                <p id="number">○ At least one number (0–9)</p>
+                <p id="special">○ Special character (!@#$)</p>
+            </div>
+
+            <div id="suggestions" class="suggestions">
+                Start typing to analyze your password.
+            </div>
+
+            <p class="privacy">🔒 Your password is not stored.</p>
+        </section>
+        <footer>SECURECHECK © 2026 · Built with Python & Flask</footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
