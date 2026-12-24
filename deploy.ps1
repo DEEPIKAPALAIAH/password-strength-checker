@@ -20,16 +20,17 @@ if (!(Test-Path $python)) {
 # Install application dependencies
 & $python -m pip install -r "$deployPath\requirements.txt"
 
-# Stop the previous deployed application
-if (Test-Path $pidFile) {
-    $oldPid = Get-Content $pidFile
-    $oldProcess = Get-Process -Id $oldPid -ErrorAction SilentlyContinue
+# Stop any existing application using port 5000
+$listener = Get-NetTCPConnection -LocalPort 5000 -State Listen -ErrorAction SilentlyContinue
 
-    if ($oldProcess) {
-        Stop-Process -Id $oldPid -Force
-        Start-Sleep -Seconds 2
+if ($listener) {
+    $listener.OwningProcess | Select-Object -Unique | ForEach-Object {
+        Stop-Process -Id $_ -Force
     }
+    Start-Sleep -Seconds 3
 }
+$env:JENKINS_NODE_COOKIE = "dontKillMe"
+$env:BUILD_ID = "dontKillMe"
 
 # Start the updated application
 $newProcess = Start-Process `
