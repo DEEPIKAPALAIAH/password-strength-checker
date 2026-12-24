@@ -22,14 +22,14 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                echo 'Installing Flask and Pytest'
+                echo 'Installing dependencies'
                 bat '.venv\\Scripts\\python.exe -m pip install -r requirements.txt'
             }
         }
 
         stage('Run Automated Tests') {
             steps {
-                echo 'Running all automated tests'
+                echo 'Running automated tests'
                 bat '.venv\\Scripts\\python.exe -m pytest -v'
             }
         }
@@ -48,11 +48,18 @@ pipeline {
                 echo 'ZIP artifact archived successfully!'
             }
         }
+
+        stage('Deploy Application') {
+            steps {
+                echo 'Deploying Password Strength Checker'
+                bat 'powershell -NoProfile -ExecutionPolicy Bypass -File deploy.ps1'
+            }
+        }
     }
 
     post {
         success {
-            echo 'SUCCESS: Tests passed, application packaged and artifact archived!'
+            echo 'SUCCESS: Tests passed, application packaged, archived and deployed!'
         }
         failure {
             echo 'FAILURE: Check console output.'
