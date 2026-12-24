@@ -1,33 +1,35 @@
+
 pipeline {
     agent any
 
     stages {
-        stage('Checkout') {
-            steps {
-                echo 'Getting project source code'
-                checkout scm
-            }
-        }
-
         stage('Install Dependencies') {
             steps {
-                bat 'python -m pip install pytest'
+                echo 'Installing Flask and Pytest'
+                bat 'python -m pip install -r requirements.txt'
             }
         }
 
         stage('Run Automated Tests') {
             steps {
+                echo 'Running all automated tests'
                 bat 'python -m pytest -v'
+            }
+        }
+
+        stage('Build Complete') {
+            steps {
+                echo 'Application build completed successfully!'
             }
         }
     }
 
     post {
         success {
-            echo 'SUCCESS: All password checker tests passed!'
+            echo 'SUCCESS: All tests passed!'
         }
         failure {
-            echo 'FAILURE: Please check the test results.'
+            echo 'FAILURE: Check console output.'
         }
     }
 }
