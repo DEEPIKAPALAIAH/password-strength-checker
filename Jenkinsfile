@@ -41,11 +41,18 @@ pipeline {
                 echo 'Application packaged successfully!'
             }
         }
+
+        stage('Archive Artifact') {
+            steps {
+                archiveArtifacts artifacts: 'dist/password-strength-checker.zip', fingerprint: true
+                echo 'ZIP artifact archived successfully!'
+            }
+        }
     }
 
     post {
         success {
-            echo 'SUCCESS: All tests passed and application packaged!'
+            echo 'SUCCESS: Tests passed, application packaged and artifact archived!'
         }
         failure {
             echo 'FAILURE: Check console output.'
